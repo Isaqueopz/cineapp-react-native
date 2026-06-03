@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import Home from '../../screens/Home';
 import MovieDetail from '../../screens/MovieDetail';
+import Search from '../../screens/Search';
 
 const HomeStack = createNativeStackNavigator();
 
@@ -21,6 +22,11 @@ function HomeStackNavigation() {
         name="MovieDetail"
         component={MovieDetail}
         options={{ title: '', headerTransparent: true }}
+      />
+      <HomeStack.Screen
+        name="Search"
+        component={Search}
+        options={{ headerShown: false }}
       />
     </HomeStack.Navigator>
   );
