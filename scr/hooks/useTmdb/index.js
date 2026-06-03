@@ -1,57 +1,44 @@
 import { useAtom } from 'jotai';
 import atoms from '../../atoms';
 import tmdbDataSource from '../../dataSources/tmdb';
-import { useState } from 'react';
+import { useMemo } from 'react';
 
 const useTmdb = () => {
   const [nowPlayingMovies, setNowPlayingMovies] = useAtom(atoms.nowPlayingMovies);
   const [popularMovies, setPopularMovies] = useAtom(atoms.popularMovies);
-
-  const [sectionedMovies, setSectionedMovies] = useState([]);
   const [genres, setGenres] = useAtom(atoms.movieGenres);
 
-  const updateSectionedMovies = (section) => {
-    setSectionedMovies((s) => [...s, section]);
-  };
+  const sectionedMovies = useMemo(() => {
+    const sections = [];
+    if (nowPlayingMovies.length > 0) {
+      sections.push({ title: 'Now Showing', data: nowPlayingMovies, orientation: 'horizontal' });
+    }
+    if (popularMovies.length > 0) {
+      sections.push({ title: 'Popular Movies', data: popularMovies, orientation: 'vertical' });
+    }
+    return sections;
+  }, [nowPlayingMovies, popularMovies]);
 
   const getNowPlaying = async () => {
     const response = await tmdbDataSource.getNowPlaying();
-
     const { results } = response;
-
-    updateSectionedMovies({
-      title: 'Now Showing',
-      data: results,
-      orientation: 'horizontal',
-    });
-
     setNowPlayingMovies(results);
   };
 
   const getGenres = async () => {
     const response = await tmdbDataSource.getGenres();
-
-    console.log("response: ", response)
-
     setGenres(response.genres);
   };
 
   const getPopularMovies = async () => {
     getGenres();
-
     const response = await tmdbDataSource.getPopularMovies();
-
     const { results } = response;
-
     setPopularMovies(results);
+  };
 
-    setTimeout(() => {
-      updateSectionedMovies({
-        title: 'Popular Movies',
-        data: results,
-        orientation: 'vertical',
-      });
-    }, 500);
+  const getMovieDetail = async (id) => {
+    return tmdbDataSource.getMovieDetail(id);
   };
 
   return {
@@ -61,6 +48,7 @@ const useTmdb = () => {
     getPopularMovies,
     sectionedMovies,
     genres,
+    getMovieDetail,
   };
 };
 

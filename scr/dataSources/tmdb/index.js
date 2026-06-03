@@ -7,6 +7,7 @@ const paths = {
   popularMovies:
     '/discover/movie?include_adult=false&include_video=false&language=pt-BR&page=1&sort_by=vote_average.desc&without_genres=99,10755&vote_count.gte=200',
   genres: '/genre/movie/list?language=pt-BR',
+  movieDetail: (id) => `/movie/${id}?language=pt-BR&append_to_response=credits`,
 };
 
 const makeRequest = ({ path, method }) => {
@@ -64,10 +65,23 @@ const getGenres = async () => {
   }
 };
 
+const getMovieDetail = async (id) => {
+  try {
+    const response = await makeRequest({
+      path: paths.movieDetail(id),
+      method: 'get',
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error('Failed to get movie detail');
+  }
+};
+
 const tmdbDataSource = {
   getNowPlaying,
   getPopularMovies,
   getGenres,
+  getMovieDetail,
 };
 
 export default tmdbDataSource;
