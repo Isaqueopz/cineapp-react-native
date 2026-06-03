@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export const keys = {
   items: 'items',
   completedItems: 'completedItems',
+  favoriteMovies: 'favoriteMovies',
 };
 
 const saveData = async ({ key, value }) => {
