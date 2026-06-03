@@ -1,70 +1,88 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { Animated, Pressable, View } from 'react-native';
+import { Clapperboard, Heart, Ticket } from 'lucide-react-native';
 
-import { Image, Pressable, View } from 'react-native';
-import { Paragraph } from '../../components/text';
-
-const FavoriteIcon = require('../../assets/icons/Favorites.png');
-const MoviesIcon = require('../../assets/icons/Movies.png');
-const TicketsIcon = require('../../assets/icons/Tickets.png');
-
-const FavoriteDisabledIcon = require('../../assets/icons/FavoritesDisabled.png');
-const MoviesDisabledIcon = require('../../assets/icons/MoviesDisabled.png');
-const TicketsDisabledIcon = require('../../assets/icons/TicketsDisabled.png');
-
-const icons = {
-  HomeStack: MoviesIcon,
-  Favorites: FavoriteIcon,
-  Tickets: TicketsIcon,
-};
-const iconsDisabled = {
-  HomeStack: MoviesDisabledIcon,
-  Favorites: FavoriteDisabledIcon,
-  Tickets: TicketsDisabledIcon,
+const ICONS = {
+  HomeStack: Clapperboard,
+  Favorites: Heart,
+  Tickets: Ticket,
 };
 
 function Tabbar({ insets, state, navigation }) {
-  const handleClick = (route) => navigation.navigate(route.name);
+  const handlePress = (route) => navigation.navigate(route.name);
+
   return (
     <View
       style={{
         paddingBottom: insets.bottom,
         flexDirection: 'row',
-        justifyContent: 'space-around',
-        shadowColor: '#000',
-        shadowOffset: {
-          width: 0,
-          height: 2,
-        },
-        shadowOpacity: 0.5,
-        shadowRadius: 4,
-        elevation: 5,
-        backgroundColor: '#FFF',
+        backgroundColor: '#0D0D0D',
+        borderTopWidth: 1,
+        borderTopColor: 'rgba(255,255,255,0.08)',
       }}
     >
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
-        const Icon = isFocused ? icons[route.name] : iconsDisabled[route.name];
+        const Icon = ICONS[route.name];
 
         return (
-          <Pressable
-            onPress={() => handleClick(route)}
+          <TabItem
             key={route.name}
-            style={{
-              flex: 1,
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: 60,
-            }}
-          >
-            <Image source={Icon} style={{ width: 24, height: 24 }} resizeMode="contain" />
-
-            {/* <Paragraph style={{ color: state.index === index ? 'green' : 'blue' }}>
-              {route.name}
-            </Paragraph> */}
-          </Pressable>
+            isFocused={isFocused}
+            onPress={() => handlePress(route)}
+            Icon={Icon}
+          />
         );
       })}
     </View>
+  );
+}
+
+function TabItem({ isFocused, onPress, Icon }) {
+  const scale = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = () => {
+    Animated.spring(scale, {
+      toValue: 0.82,
+      useNativeDriver: true,
+      speed: 20,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(scale, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 20,
+    }).start();
+  };
+
+  return (
+    <Pressable
+      onPress={onPress}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={{ flex: 1, alignItems: 'center', paddingVertical: 14 }}
+    >
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Icon
+          size={24}
+          color={isFocused ? '#6C63FF' : '#9C9C9C'}
+          strokeWidth={isFocused ? 2.5 : 1.8}
+        />
+      </Animated.View>
+      {isFocused && (
+        <View
+          style={{
+            marginTop: 4,
+            width: 4,
+            height: 4,
+            borderRadius: 2,
+            backgroundColor: '#6C63FF',
+          }}
+        />
+      )}
+    </Pressable>
   );
 }
 
