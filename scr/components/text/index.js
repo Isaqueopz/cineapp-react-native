@@ -1,56 +1,42 @@
 import React from 'react';
 import { Text as NativeText } from 'react-native';
 
-function Text(props) {
+function Text({className = '', style, ...props}) {
   return (
     <NativeText
+      className={`text-white text-xs ${className}`}
+      style={style}
       {...props}
-      style={{
-        fontSize: 12,
-        fontWeight: '400',
-        ...props.style,
-      }}
     />
   );
 }
 
-export function Title(props) {
+export function Title({className = '', style, ...props}) {
   return (
-    <Text
+    <NativeText
+      className={`text-white text-sm font-bold ${className}`}
+      style={[{fontFamily: 'Mulish-SemiBold'}, style]}
       {...props}
-      style={{
-        fontSize: 14,
-        fontWeight: '700',
-        fontFamily: 'Mulish-SemiBold',
-        ...props.style,
-      }}
     />
   );
 }
 
-export function TitleSecondary(props) {
+export function TitleSecondary({className = '', style, ...props}) {
   return (
-    <Text
+    <NativeText
+      className={`text-white text-xl font-bold ${className}`}
+      style={[{fontFamily: 'Merriweather-Bold'}, style]}
       {...props}
-      style={{
-        fontSize: 16,
-        fontWeight: '700',
-        fontFamily: 'Merriweather-Bold',
-        ...props.style,
-      }}
     />
   );
 }
 
-export function Paragraph(props) {
+export function Paragraph({className = '', style, ...props}) {
   return (
-    <Text
+    <NativeText
+      className={`text-muted text-xs ${className}`}
+      style={[{fontFamily: 'Mulish-Regular'}, style]}
       {...props}
-      style={{
-        color: '#9C9C9C',
-        fontFamily: 'Mulish-Regular',
-        ...props.style,
-      }}
     />
   );
 }
