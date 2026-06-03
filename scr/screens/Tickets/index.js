@@ -19,6 +19,7 @@ function Tickets() {
     useCinepolis();
 
   const [selectedCityId, setSelectedCityId] = useState(null);
+  const [selectedCityName, setSelectedCityName] = useState(null);
   const [selectedTheaterId, setSelectedTheaterId] = useState(null);
   const [confirmation, setConfirmation] = useState(null);
 
@@ -28,6 +29,7 @@ function Tickets() {
 
   const handleSelectCity = (city) => {
     setSelectedCityId(city.id);
+    setSelectedCityName(city.name);
     setSelectedTheaterId(null);
     getTheatersByCity(city.id);
   };
@@ -137,6 +139,7 @@ function Tickets() {
           movieName={confirmation.movieName}
           hour={confirmation.hour}
           theaterName={confirmation.theaterName}
+          cityName={selectedCityName}
           onClose={() => setConfirmation(null)}
         />
       )}

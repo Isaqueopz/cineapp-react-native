@@ -1,11 +1,12 @@
 import React, { useRef } from 'react';
 import { Animated, Pressable, View } from 'react-native';
-import { Clapperboard, Heart, Ticket } from 'lucide-react-native';
+import { Clapperboard, Heart, Ticket, BookMarked } from 'lucide-react-native';
 
 const ICONS = {
   HomeStack: Clapperboard,
   Favorites: Heart,
   Tickets: Ticket,
+  MyTickets: BookMarked,
 };
 
 function Tabbar({ insets, state, navigation }) {

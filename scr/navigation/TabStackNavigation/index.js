@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeStackNavigation from '../HomeStackNavigation';
 import FavoritesStackNavigation from '../FavoritesStackNavigation';
 import Tickets from '../../screens/Tickets';
+import MyTickets from '../../screens/MyTickets';
 import Tabbar from './Tabbar';
 
 const TabStack = createBottomTabNavigator();
@@ -16,6 +17,7 @@ function TabStackNavigation() {
     >
       <TabStack.Screen name="HomeStack" component={HomeStackNavigation} />
       <TabStack.Screen name="Tickets" component={Tickets} />
+      <TabStack.Screen name="MyTickets" component={MyTickets} />
       <TabStack.Screen name="Favorites" component={FavoritesStackNavigation} />
     </TabStack.Navigator>
   );

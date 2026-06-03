@@ -2,8 +2,21 @@ import React from 'react';
 import { View, TouchableOpacity, Modal } from 'react-native';
 import { Ticket, CheckCircle } from 'lucide-react-native';
 import Text, { TitleSecondary, Title, Paragraph } from '../../../components/text';
+import useTickets from '../../../hooks/useTickets';
 
-function TicketConfirmation({ visible, movieName, hour, theaterName, onClose }) {
+function TicketConfirmation({ visible, movieName, hour, theaterName, cityName, onClose }) {
+  const { addTicket } = useTickets();
+
+  const handleClose = () => {
+    addTicket({
+      movieTitle: movieName,
+      theaterName,
+      cityName,
+      sessionTime: hour,
+    });
+    onClose();
+  };
+
   return (
     <Modal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
       <View
@@ -58,7 +71,7 @@ function TicketConfirmation({ visible, movieName, hour, theaterName, onClose }) 
           </View>
 
           <TouchableOpacity
-            onPress={onClose}
+            onPress={handleClose}
             style={{
               backgroundColor: '#6C63FF',
               borderRadius: 12,

@@ -4,6 +4,7 @@ const nowPlayingMovies = atom([]);
 const popularMovies = atom([]);
 const movieGenres = atom([]);
 const favoriteMovies = atom([]);
+const purchasedTickets = atom([]);
 
 const cinepolisCities = atom([]);
 const cinepolisTheaters = atom([]);
@@ -14,6 +15,7 @@ const atoms = {
   popularMovies,
   movieGenres,
   favoriteMovies,
+  purchasedTickets,
   cinepolisCities,
   cinepolisTheaters,
   cinepolisCurrentSessions,

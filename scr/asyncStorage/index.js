@@ -4,6 +4,7 @@ export const keys = {
   items: 'items',
   completedItems: 'completedItems',
   favoriteMovies: 'favoriteMovies',
+  purchasedTickets: 'purchasedTickets',
 };
 
 const saveData = async ({ key, value }) => {
