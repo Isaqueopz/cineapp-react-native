@@ -11,13 +11,14 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Star, Clock, Calendar, Heart } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Title, TitleSecondary, Paragraph } from '../../components/text';
+import WatchProviders from '../../components/watchProviders';
 import useTmdb from '../../hooks/useTmdb';
 import useFavorites from '../../hooks/useFavorites';
 
 function MovieDetail({ route }) {
   const { item } = route.params;
   const { goBack } = useNavigation();
-  const { getMovieDetail } = useTmdb();
+  const { getMovieDetail, getWatchProviders, clearWatchProviders } = useTmdb();
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
 
   const [detail, setDetail] = useState(null);
@@ -34,9 +35,12 @@ function MovieDetail({ route }) {
   };
 
   useEffect(() => {
-    getMovieDetail(item.id)
-      .then(setDetail)
-      .finally(() => setLoading(false));
+    Promise.all([
+      getMovieDetail(item.id).then(setDetail),
+      getWatchProviders(item.id),
+    ]).finally(() => setLoading(false));
+
+    return () => clearWatchProviders();
   }, [item.id]);
 
   const backdropUri = `https://image.tmdb.org/t/p/w780${item.backdrop_path || item.poster_path}`;
@@ -146,6 +150,9 @@ function MovieDetail({ route }) {
               </Paragraph>
             </>
           ) : null}
+
+          {/* Where to Watch */}
+          <WatchProviders />
 
           {/* Cast */}
           {cast.length > 0 && (

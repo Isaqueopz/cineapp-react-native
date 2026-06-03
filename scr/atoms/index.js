@@ -9,6 +9,7 @@ const purchasedTickets = atom([]);
 const cinepolisCities = atom([]);
 const cinepolisTheaters = atom([]);
 const cinepolisCurrentSessions = atom(null);
+const movieWatchProviders = atom(null);
 
 const atoms = {
   nowPlayingMovies,
@@ -19,6 +20,7 @@ const atoms = {
   cinepolisCities,
   cinepolisTheaters,
   cinepolisCurrentSessions,
+  movieWatchProviders,
 };
 
 export default atoms;

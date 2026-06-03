@@ -1,12 +1,13 @@
 import { useAtom } from 'jotai';
 import atoms from '../../atoms';
 import tmdbDataSource from '../../dataSources/tmdb';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 
 const useTmdb = () => {
   const [nowPlayingMovies, setNowPlayingMovies] = useAtom(atoms.nowPlayingMovies);
   const [popularMovies, setPopularMovies] = useAtom(atoms.popularMovies);
   const [genres, setGenres] = useAtom(atoms.movieGenres);
+  const [, setWatchProviders] = useAtom(atoms.movieWatchProviders);
   const [loading, setLoading] = useState(false);
 
   const sectionedMovies = useMemo(() => {
@@ -52,6 +53,16 @@ const useTmdb = () => {
     }
   };
 
+  const getWatchProviders = useCallback(async (id) => {
+    setWatchProviders(null);
+    const data = await tmdbDataSource.getWatchProviders(id);
+    setWatchProviders(data);
+  }, []);
+
+  const clearWatchProviders = useCallback(() => {
+    setWatchProviders(null);
+  }, []);
+
   return {
     nowPlayingMovies,
     getNowPlaying,
@@ -61,6 +72,8 @@ const useTmdb = () => {
     genres,
     getMovieDetail,
     searchMovies,
+    getWatchProviders,
+    clearWatchProviders,
     loading,
   };
 };

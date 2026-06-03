@@ -9,6 +9,7 @@ const paths = {
   genres: '/genre/movie/list?language=pt-BR',
   movieDetail: (id) => `/movie/${id}?language=pt-BR&append_to_response=credits`,
   searchMovies: (query) => `/search/movie?query=${encodeURIComponent(query)}&language=pt-BR`,
+  watchProviders: (id) => `/movie/${id}/watch/providers`,
 };
 
 const makeRequest = ({ path, method }) => {
@@ -90,12 +91,25 @@ const searchMovies = async (query) => {
   }
 };
 
+const getWatchProviders = async (id) => {
+  try {
+    const response = await makeRequest({
+      path: paths.watchProviders(id),
+      method: 'get',
+    });
+    return response.data.results?.BR ?? null;
+  } catch (error) {
+    throw new Error('Failed to get watch providers');
+  }
+};
+
 const tmdbDataSource = {
   getNowPlaying,
   getPopularMovies,
   getGenres,
   getMovieDetail,
   searchMovies,
+  getWatchProviders,
 };
 
 export default tmdbDataSource;
