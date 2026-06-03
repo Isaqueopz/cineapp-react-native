@@ -68,7 +68,7 @@ function MovieDetail({ route }) {
             hitSlop={8}
             style={{
               position: 'absolute',
-              top: 52,
+              top: 72,
               right: 16,
               width: 40,
               height: 40,
